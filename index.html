@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7ef">
+  <meta name="description" content="栖栖是一只住在 Windows 桌面上的玄凤鹦鹉。看它叼走图标、歪头讨摸、衔着秋叶回家。">
+  <title>栖栖 · 桌面玄凤试玩</title>
+  <link rel="icon" href="./assets/qiqi.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./config.js" defer></script>
+  <script src="./preview.js" defer></script>
+</head>
+<body>
+  <header class="mast"><a class="brand" href="./"><img src="./assets/qiqi.png" alt="" width="45" height="45">栖栖</a><a class="guide-link" href="#guide">试玩说明</a></header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="platform">Windows 桌面宠物</p>
+        <h1 id="title">我的桌面上，<br>住进了一只<span>玄凤。</span></h1>
+        <p class="lead">它叫栖栖。我只是移开了一下鼠标，回头一看，它正叼着我的知乎图标往桌角跑。</p>
+        <a class="download" id="download" aria-disabled="true">Windows 试玩下载准备中</a>
+        <p class="file-info">Windows 64 位 · ZIP 免安装</p>
+        <p class="availability" id="availability" role="status">可先看三个实机片段。</p>
+      </div>
+      <figure class="preview" aria-label="栖栖实机预览">
+        <div class="screen">
+          <img id="scene" src="./assets/carry.webp" width="1050" height="630" alt="黄色玄凤低头叼起 Windows 桌面上的知乎图标">
+          <button type="button" class="playback" id="motion" hidden>播放动图</button>
+        </div>
+        <figcaption>
+          <div class="switches" role="group" aria-label="选择实机片段" hidden>
+            <button type="button" data-scene="carry" aria-pressed="true">叼走知乎</button>
+            <button type="button" data-scene="pet" aria-pressed="false">摸摸栖栖</button>
+            <button type="button" data-scene="window" aria-pressed="false">衔叶归来</button>
+          </div>
+          <p class="caption" id="caption" aria-live="polite">我的知乎图标，被它看上了。</p>
+        </figcaption>
+        <noscript><p>请启用 JavaScript 使用登录下载。<a href="./assets/carry.gif">看叼走知乎</a> · <a href="./assets/pet.gif">看摸摸栖栖</a> · <a href="./assets/window.gif">看衔叶归来</a></p></noscript>
+      </figure>
+    </section>
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <div><h2 id="guide-title">第一次见栖栖</h2><p>把它接到桌面的三个小步骤。</p></div>
+      <ol>
+        <li><h3>领回家</h3><p>点下载，在知乎完成授权，浏览器会开始下载 Windows 试玩包。</p></li>
+        <li><h3>打开桌面</h3><p>将 ZIP 完整解压到一个文件夹，双击里面的 <code>Bird.exe</code>。</p></li>
+        <li><h3>叫它一声</h3><p>等栖栖放下铃铛，给它取个名字，再按住头冠摸摸它。</p></li>
+      </ol>
+    </section>
+  </main>
+  <footer><span>栖栖 · Team Rookie</span><a href="https://www.zhihu.com/pin/2111939112659858321">在知乎看开发者的想法</a></footer>
+</body>
+</html>
