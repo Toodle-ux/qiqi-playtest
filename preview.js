@@ -47,9 +47,10 @@ const availability = document.querySelector("#availability");
 async function enableDownload() {
   if (!window.QIQI_AUTH_ORIGIN) return;
   try {
-    const origin = new URL(window.QIQI_AUTH_ORIGIN);
-    if (origin.protocol !== "https:" || origin.href !== origin.origin + "/") return;
-    const status = await fetch(new URL("/status", origin), {
+    const base = new URL(window.QIQI_AUTH_ORIGIN);
+    if (base.protocol !== "https:" || base.search || base.hash || base.username || base.password) return;
+    if (!base.pathname.endsWith("/")) base.pathname += "/";
+    const status = await fetch(new URL("status", base), {
       credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store",
       signal: AbortSignal.timeout(8000)
     });
@@ -57,7 +58,7 @@ async function enableDownload() {
     if ((await status.json()).ready !== true) return;
     download.textContent = "用知乎登录并下载";
     download.removeAttribute("aria-disabled");
-    download.href = new URL("/login", origin).href;
+    download.href = new URL("login", base).href;
     download.referrerPolicy = "no-referrer";
     availability.hidden = true;
   } catch {
