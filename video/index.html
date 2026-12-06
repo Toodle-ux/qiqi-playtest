@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f8f0">
+  <title>栖栖 · Windows 实机演示</title>
+  <link rel="icon" href="../assets/qiqi.png">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .mast, main { max-width: 1100px; }
+    main { padding-block: clamp(20px, 4vh, 44px); }
+    h1 { font-size: clamp(1.6rem, 3.4vw, 2.7rem); margin-bottom: .55em; }
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 74vh;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      background: #18291f;
+    }
+    video:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    .video-file { display: inline-block; margin-top: .85em; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="../"><img src="../assets/qiqi.png" alt="" width="45" height="45">栖栖</a>
+    <a class="guide-link" href="../">去试玩</a>
+  </header>
+  <main>
+    <h1 id="video-title">Windows 实机演示</h1>
+    <video controls playsinline preload="metadata" width="1280" height="720" poster="./poster.jpg" aria-labelledby="video-title">
+      <source src="./demo.mp4" type="video/mp4">
+    </video>
+    <a class="video-file" href="./demo.mp4">直接打开 MP4</a>
+  </main>
+</body>
+</html>
