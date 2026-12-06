@@ -44,13 +44,24 @@ renderScene();
 
 const download = document.querySelector("#download");
 const availability = document.querySelector("#availability");
-if (window.QIQI_AUTH_ORIGIN) {
-  const origin = new URL(window.QIQI_AUTH_ORIGIN);
-  if (origin.protocol === "https:" && origin.href === origin.origin + "/") {
+async function enableDownload() {
+  if (!window.QIQI_AUTH_ORIGIN) return;
+  try {
+    const origin = new URL(window.QIQI_AUTH_ORIGIN);
+    if (origin.protocol !== "https:" || origin.href !== origin.origin + "/") return;
+    const status = await fetch(new URL("/status", origin), {
+      credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store",
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!status.ok) throw new Error("unavailable");
+    if ((await status.json()).ready !== true) return;
     download.textContent = "用知乎登录并下载";
     download.removeAttribute("aria-disabled");
     download.href = new URL("/login", origin).href;
     download.referrerPolicy = "no-referrer";
     availability.hidden = true;
+  } catch {
+    availability.textContent = "暂时连不上下载服务，可以稍后刷新重试。";
   }
 }
+enableDownload();
